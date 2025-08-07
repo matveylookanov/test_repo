@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Страница с мигающей кнопкой</title>
+    <script language="javascript">
+        arrColor = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f"];
+        function mouseOut() {
+            for (i = 0; i < 13; i++)
+                setTimeout('document.blinkbutton.button.style.background = "#' + arrColor[15 - i] + '0' + arrColor[15 - i] + 'FFF";', i * 50);
+        }
+        function mouseOver() {
+            for (i = 0; i < 15; i++)
+                setTimeout('document.blinkbutton.button.style.background = "#' + arrColor[i] + '0' + arrColor[i] + 'F31";', i * 50);
+        }
+    </script>
+    <style>
+        .button-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1 align="center">Заголовок</h1>
+    </div>
+    <div>
+        <img src="https://klike.net/uploads/posts/2019-12/1577612584_1.jpg">
+        <img src="" alt="Описание картинки">
+        <p style="color:#0000FF">Параграф 1</p>
+        <ol style="color:00FF00">
+            <li>Первый пункт</li>
+            <li>Второй пункт</li>
+            <li>Третий пункт</li>
+        </ol>
+        <p>Параграф 2</p>
+        <ul>
+            <li>Первый пункт</li>
+            <li>Второй пункт</li>
+            <li>Третий пункт</li>
+        </ul>
+        
+        <!-- Добавленная мигающая кнопка -->
+        <div class="button-container">
+            <form name="blinkbutton">
+                <input type="button" name="button" value="Наведи мышку" 
+                       onMouseOver='mouseOver()' 
+                       onMouseOut='mouseOut()' 
+                       style="background-color: #1400FF; padding: 10px 20px; font-size: 16px; cursor: pointer;">
+            </form>
+        </div>
+    </div>
+    <div align="center">
+        <i>Подвал</i>
+    </div>
+</body>
+</html>
